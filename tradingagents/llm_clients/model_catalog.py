@@ -12,6 +12,20 @@ _CUSTOM_ONLY: dict[str, list[ModelOption]] = {
     "deep": [("Custom model ID", "custom")],
 }
 
+# NVIDIA's model inventory is account- and deployment-dependent. Keep one
+# conservative hosted model in the picker that is verified to accept tool
+# calls, while retaining Custom model ID for every other visible NIM.
+_NVIDIA_MODELS: dict[str, list[ModelOption]] = {
+    "quick": [
+        ("Llama 3.1 8B Instruct - Tool-capable, low latency", "meta/llama-3.1-8b-instruct"),
+        ("Custom model ID", "custom"),
+    ],
+    "deep": [
+        ("Llama 3.1 8B Instruct - Tool-capable, reliable", "meta/llama-3.1-8b-instruct"),
+        ("Custom model ID", "custom"),
+    ],
+}
+
 
 # Shared model list for GLM via Z.AI (international) and BigModel (China).
 # Source: docs.z.ai (GLM Coding Plan supported models + LLM guides).
@@ -185,7 +199,7 @@ MODEL_OPTIONS: ProviderModeOptions = {
     "mistral": _CUSTOM_ONLY,
     "kimi": _CUSTOM_ONLY,
     "groq": _CUSTOM_ONLY,
-    "nvidia": _CUSTOM_ONLY,
+    "nvidia": _NVIDIA_MODELS,
     # Bedrock model IDs / cross-region inference profile IDs are user-specified.
     "bedrock": _CUSTOM_ONLY,
 }
