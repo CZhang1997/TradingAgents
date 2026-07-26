@@ -12,16 +12,21 @@ _CUSTOM_ONLY: dict[str, list[ModelOption]] = {
     "deep": [("Custom model ID", "custom")],
 }
 
-# NVIDIA's model inventory is account- and deployment-dependent. Keep one
-# conservative hosted model in the picker that is verified to accept tool
-# calls, while retaining Custom model ID for every other visible NIM.
+# NVIDIA's model inventory is account- and deployment-dependent. Keep Custom
+# model ID available alongside the hosted models used by TradingAgents.
 _NVIDIA_MODELS: dict[str, list[ModelOption]] = {
     "quick": [
-        ("Llama 3.1 8B Instruct - Tool-capable, low latency", "meta/llama-3.1-8b-instruct"),
+        ("GPT-OSS 120B - Fast agentic reasoning, tool-capable", "openai/gpt-oss-120b"),
+        ("Qwen3-Next 80B A3B Instruct - Efficient long context", "qwen/qwen3-next-80b-a3b-instruct"),
+        ("Llama 3.3 70B Instruct - Strong general analysis", "meta/llama-3.3-70b-instruct"),
+        ("Llama 3.1 8B Instruct - Low-latency fallback", "meta/llama-3.1-8b-instruct"),
         ("Custom model ID", "custom"),
     ],
     "deep": [
-        ("Llama 3.1 8B Instruct - Tool-capable, reliable", "meta/llama-3.1-8b-instruct"),
+        ("GPT-OSS 120B - Strong reasoning and tool use", "openai/gpt-oss-120b"),
+        ("Qwen3-Next 80B A3B Instruct - Long-context agentic analysis", "qwen/qwen3-next-80b-a3b-instruct"),
+        ("Llama 3.3 70B Instruct - Reliable general-purpose analysis", "meta/llama-3.3-70b-instruct"),
+        ("Llama 3.1 8B Instruct - Low-latency fallback", "meta/llama-3.1-8b-instruct"),
         ("Custom model ID", "custom"),
     ],
 }
